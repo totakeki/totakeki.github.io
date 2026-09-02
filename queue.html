@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Totakeki — Commission Queue</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=VT323&family=Special+Elite&family=IBM+Plex+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .queue-wrapper {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 48px 24px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .queue-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 40px;
+            padding: 16px 24px;
+            border: 1px solid rgba(232, 160, 32, 0.15);
+            background: rgba(232, 160, 32, 0.02);
+        }
+
+        .queue-meta-item {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            color: var(--vhs-dim);
+        }
+
+        .queue-meta-item span {
+            color: var(--vhs-amber);
+            font-size: 18px;
+            display: block;
+            font-family: 'Special Elite', cursive;
+        }
+
+        .queue-columns {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+
+        .queue-col {
+            border: 1px solid rgba(232, 160, 32, 0.15);
+            background: rgba(232, 160, 32, 0.02);
+        }
+
+        .queue-col-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+            border-bottom: 1px solid rgba(232, 160, 32, 0.15);
+        }
+
+        .queue-col-title {
+            font-family: 'VT323', monospace;
+            font-size: 16px;
+            letter-spacing: 2px;
+        }
+
+        .queue-col-count {
+            font-family: 'VT323', monospace;
+            font-size: 14px;
+            color: var(--vhs-dim);
+            background: rgba(232, 160, 32, 0.08);
+            padding: 2px 8px;
+        }
+
+        .col-queue .queue-col-header {
+            border-left: 3px solid var(--vhs-amber);
+        }
+
+        .col-ych .queue-col-header {
+            border-left: 3px solid #a07fd0;
+        }
+
+        .col-payment .queue-col-header {
+            border-left: 3px solid #e07050;
+        }
+
+        .col-wip .queue-col-header {
+            border-left: 3px solid #5cc8a0;
+        }
+
+        .col-waiting .queue-col-header {
+            border-left: 3px solid #e8c060;
+        }
+
+        .col-done .queue-col-header {
+            border-left: 3px solid var(--vhs-dim);
+        }
+
+        .col-queue .queue-col-title {
+            color: var(--vhs-amber);
+        }
+
+        .col-ych .queue-col-title {
+            color: #a07fd0;
+        }
+
+        .col-payment .queue-col-title {
+            color: #e07050;
+        }
+
+        .col-wip .queue-col-title {
+            color: #5cc8a0;
+        }
+
+        .col-waiting .queue-col-title {
+            color: #e8c060;
+        }
+
+        .col-done .queue-col-title {
+            color: var(--vhs-dim);
+        }
+
+        .queue-items {
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-height: 60px;
+        }
+
+        .queue-item {
+            padding: 12px 14px;
+            background: rgba(10, 10, 8, 0.4);
+            border: 1px solid rgba(232, 160, 32, 0.08);
+            transition: border-color 0.15s;
+        }
+
+        .queue-item:hover {
+            border-color: rgba(232, 160, 32, 0.25);
+        }
+
+        .queue-item-name {
+            font-family: 'Special Elite', cursive;
+            font-size: 14px;
+            color: var(--vhs-cream);
+            margin-bottom: 4px;
+        }
+
+        .queue-item-detail {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            color: var(--vhs-dim);
+        }
+
+        .queue-empty {
+            font-family: 'VT323', monospace;
+            font-size: 14px;
+            color: rgba(232, 160, 32, 0.2);
+            letter-spacing: 2px;
+            text-align: center;
+            padding: 16px 0;
+        }
+
+        .col-done .queue-items {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .col-done .queue-item-name {
+            color: var(--vhs-dim);
+            text-decoration: line-through;
+            text-decoration-color: rgba(138, 120, 88, 0.4);
+        }
+
+        .last-updated {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            color: var(--vhs-dim);
+            text-align: right;
+            margin-bottom: 40px;
+            opacity: 0.6;
+        }
+
+        .queue-notice {
+            padding: 20px 24px;
+            border: 1px solid rgba(232, 160, 32, 0.15);
+            border-left: 3px solid var(--vhs-amber);
+            background: rgba(232, 160, 32, 0.03);
+            margin-bottom: 40px;
+        }
+
+        .queue-notice p {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            color: var(--vhs-dim);
+            line-height: 1.85;
+        }
+
+        .queue-notice p span {
+            color: var(--vhs-cream);
+        }
+
+        .queue-notice a {
+            color: var(--vhs-amber);
+            text-decoration: none;
+            border-bottom: 1px solid rgba(232, 160, 32, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="bg-canvas" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;opacity:0.3;"></canvas>
+    <div class="topbar">
+        <div class="rec">
+            <div class="rec-dot"></div> REC
+        </div>
+        <div class="time" id="vcr-time">00:00:00</div>
+        <div class="ch">CH 03 &#9642; SP</div>
+    </div>
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="gallery.html">GALLERY</a>
+        <a href="about.html">ABOUT</a>
+        <a href="commissions.html">COMMISSIONS</a>
+        <a href="queue.html" class="active">QUEUE</a>
+        <a href="tos.html">TOS</a>
+    </nav>
+    <div class="queue-wrapper">
+        <div class="section" style="padding:0 0 0;">
+            <div class="section-header">
+                <span class="section-title">COMMISSION QUEUE</span>
+                <div class="section-line"></div>
+            </div>
+        </div>
+        <div class="queue-meta">
+            <div class="queue-meta-item"><span id="stat-active">2</span>active slots</div>
+            <div class="queue-meta-item"><span id="stat-wip">0</span>in progress</div>
+            <div class="queue-meta-item"><span id="stat-payment">1</span>awaiting payment</div>
+            <div class="queue-meta-item"><span id="stat-done">13</span>completed</div>
+        </div>
+        <div class="queue-notice">
+            <p>This queue is updated manually whenever slots change. Turnaround is typically <span>2&#8211;6
+                    weeks</span> from payment. Interested in a slot? Check the <a href="commissions.html">commissions
+                    page</a> for pricing and details, then fill out the <a href="https://forms.gle/y61ULc6iAi5vPVc98"
+                    target="_blank" rel="noopener">commission form</a>.</p>
+        </div>
+        <div class="last-updated">[ LAST UPDATED: MAY 2026 ]</div>
+        <div class="queue-columns">
+
+            <!-- MAIN QUEUE -->
+            <div class="queue-col col-queue">
+                <div class="queue-col-header">
+                    <div class="queue-col-title">MAIN QUEUE</div>
+                    <div class="queue-col-count">2</div>
+                </div>
+                <div class="queue-items">
+                    <div class="queue-item">
+                        <div class="queue-item-name">Salem</div>
+                        <div class="queue-item-detail">Cable Stickers (0/3)</div>
+                    </div>
+                    <div class="queue-item">
+                        <div class="queue-item-name">Mez</div>
+                        <div class="queue-item-detail">Full body (TBD)</div>
+                    </div>
+                    <div class="queue-item">
+                        <div class="queue-item-name">Quincy</div>
+                        <div class="queue-item-detail">Stickers (0/10)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- YCH QUEUE -->
+            <div class="queue-col col-ych">
+                <div class="queue-col-header">
+                    <div class="queue-col-title">YCH QUEUE</div>
+                    <div class="queue-col-count">0</div>
+                </div>
+                <div class="queue-items">
+                    <div class="queue-empty">— EMPTY —</div>
+                </div>
+            </div>
+
+            <!-- NEED PAYMENT -->
+            <div class="queue-col col-payment">
+                <div class="queue-col-header">
+                    <div class="queue-col-title">NEED PAYMENT</div>
+                    <div class="queue-col-count">1</div>
+                </div>
+                <div class="queue-items">
+                    <div class="queue-item">
+                        <div class="queue-item-name"> (TEST) Zax &amp; Tanos</div>
+                        <div class="queue-item-detail">2 Slot YCH</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WIP / REVISIONS -->
+            <div class="queue-col col-wip">
+                <div class="queue-col-header">
+                    <div class="queue-col-title">WIP / REVISIONS</div>
+                    <div class="queue-col-count">0</div>
+                </div>
+                <div class="queue-items">
+                    <div class="queue-empty">— EMPTY —</div>
+                </div>
+            </div>
+
+            <!-- WAITING ON CLIENT -->
+            <div class="queue-col col-waiting">
+                <div class="queue-col-header">
+                    <div class="queue-col-title">WAITING ON CLIENT</div>
+                    <div class="queue-col-count">0</div>
+                </div>
+                <div class="queue-items">
+                    <div class="queue-empty">— EMPTY —</div>
+                </div>
+            </div>
+
+            <!-- DONE -->
+            <div class="queue-col col-done">
+                <div class="queue-col-header">
+                    <div class="queue-col-title">DONE</div>
+                    <div class="queue-col-count">13</div>
+                </div>
+                <div class="queue-items">
+                    <div class="queue-item">
+                        <div class="queue-item-name">Dust</div>
+                        <div class="queue-item-detail">YCH</div>
+                    </div>
+                    <div class="queue-item">
+                        <div class="queue-item-name">Whry &amp; Kevlar</div>
+                        <div class="queue-item-detail">2 Slot YCH</div>
+                    </div>
+                    <div class="queue-item">
+                        <div class="queue-item-name">Whry</div>
+                        <div class="queue-item-detail">Commission</div>
+                    </div>
+                    <div class="queue-item">
+                        <div class="queue-item-name">Quincy</div>
+                        <div class="queue-item-detail">Stickers 5/5</div>
+                    </div>
+                    <div class="queue-item">
+                        <div class="queue-item-name">Quincy</div>
+                        <div class="queue-item-detail">YCH</div>
+                    </div>
+                    <div class="queue-item">
+                        <div class="queue-item-name">Mez</div>
+                        <div class="queue-item-detail">Stickers 10/10</div>
+                    </div>
+                    <div class="queue-item">
+                        <div class="queue-item-name">Hunter</div>
+                        <div class="queue-item-detail">YCH</div>
+                    </div>
+                    <div class="queue-item">
+                        <div class="queue-item-name">Kippa</div>
+                        <div class="queue-item-detail">YCH 1&amp;2</div>
+                    </div>
+                    <div class="queue-item">
+                        <div class="queue-item-name">PossumPop</div>
+                        <div class="queue-item-detail">YCH</div>
+                    </div>
+                    <div class="queue-item">
+                        <div class="queue-item-name">Whry</div>
+                        <div class="queue-item-detail">YCH</div>
+                    </div>
+                    <div class="queue-item">
+                        <div class="queue-item-name">Taysol</div>
+                        <div class="queue-item-detail">YCH</div>
+                    </div>
+                    <div class="queue-item">
+                        <div class="queue-item-name">Zax</div>
+                        <div class="queue-item-detail">Stickers 15/15</div>
+                    </div>
+                    <div class="queue-item">
+                        <div class="queue-item-name">Roman</div>
+                        <div class="queue-item-detail">Stickers 10/10</div>
+                    </div>
+                </div>
+            </div>
+        </div><!-- end .queue-columns -->
+    </div><!-- end .queue-wrapper -->
+    <footer>
+        <span>&#169; TOTAKEKI &#8212; ALL RIGHTS RESERVED</span>
+        <div style="display:flex;gap:20px;">
+            <a href="tos.html">TOS</a>
+            <a href="commissions.html">COMMISSIONS</a>
+            <a href="mailto:totakeki@gmail.com">CONTACT</a>
+        </div>
+        <span style="font-size:11px;opacity:0.5;">SP &#9642; T-120 &#9642; HI-FI STEREO</span>
+    </footer>
+    <script>
+        function updateTime() { const n = new Date(), h = String(n.getHours()).padStart(2, '0'), m = String(n.getMinutes()).padStart(2, '0'), s = String(n.getSeconds()).padStart(2, '0'); document.getElementById('vcr-time').textContent = h + ':' + m + ':' + s; }
+        updateTime(); setInterval(updateTime, 1000);
+    </script>
+    <script>
+        const canvas = document.getElementById('bg-canvas'), ctx = canvas.getContext('2d');
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        resize(); window.addEventListener('resize', resize);
+        const bars = ['#c0c0c0', '#c0c000', '#00c0c0', '#00c000', '#c000c0', '#c00000', '#0000c0'];
+        function draw() {
+            const w = canvas.width / bars.length;
+            bars.forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(i * w, 0, w, canvas.height * 0.75); });
+            const bc = ['#0000c0', '#131313', '#c000c0', '#131313', '#00c0c0', '#131313', '#c0c0c0'];
+            bc.forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(i * w, canvas.height * 0.75, w, canvas.height * 0.25); });
+            for (let x = 0; x < canvas.width; x += 2)for (let y = 0; y < canvas.height; y += 2)
+                if (Math.random() > 0.85) { ctx.fillStyle = 'rgba(255,255,255,' + Math.random() * 0.15 + ')'; ctx.fillRect(x, y, 2, 2); }
+            requestAnimationFrame(draw);
+        }
+        draw();
+    </script>
+</body>
+
+</html>
