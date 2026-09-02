@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Totakeki — Art & Illustrations</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=VT323&family=Special+Elite&family=IBM+Plex+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <canvas id="bg-canvas" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;opacity:0.3;"></canvas>
+
+    <div class="topbar">
+        <div class="rec">
+            <div class="rec-dot"></div> REC
+        </div>
+        <div class="time" id="vcr-time">00:00:00</div>
+        <div class="ch">CH 03 ▪ SP</div>
+    </div>
+
+    <nav>
+        <a href="index.html" class="active">HOME</a>
+        <a href="gallery.html">GALLERY</a>
+        <a href="about.html">ABOUT</a>
+        <a href="commissions.html">COMMISSIONS</a>
+        <a href="queue.html">QUEUE</a>
+        <a href="tos.html">TOS</a>
+    </nav>
+
+    <div class="hero">
+        <div class="hero-label">[ TRANSMISSION OPEN ]</div>
+        <h1 class="hero-title">Totakeki</h1>
+        <p class="hero-sub">
+            Original Art &amp; Illustrations<br>
+            <span>Character Works · Fan Art · Stickers · More</span><br>
+            Based somewhere on the signal path.
+        </p>
+        <div class="status-badge">
+            <div class="status-dot"></div>
+            COMMISSIONS: OPEN
+        </div>
+    </div>
+
+    <div class="tracking-line"></div>
+
+    <div class="section">
+        <div class="section-header">
+            <span class="section-title">RECENT WORK</span>
+            <div class="section-line"></div>
+            <a href="gallery.html"
+                style="font-family:'VT323',monospace;font-size:13px;color:var(--vhs-dim);letter-spacing:2px;text-decoration:none;">VIEW
+                ALL →</a>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <div class="gallery-placeholder">[ YOUR ART ]</div>
+                <div class="gallery-overlay">
+                    <div class="overlay-title">Piece Title</div>
+                    <div class="overlay-tag">CHARACTER · 2024</div>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-placeholder">[ YOUR ART ]</div>
+                <div class="gallery-overlay">
+                    <div class="overlay-title">Piece Title</div>
+                    <div class="overlay-tag">FAN ART · 2024</div>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-placeholder">[ YOUR ART ]</div>
+                <div class="gallery-overlay">
+                    <div class="overlay-title">Piece Title</div>
+                    <div class="overlay-tag">ORIGINAL · 2025</div>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-placeholder">[ YOUR ART ]</div>
+                <div class="gallery-overlay">
+                    <div class="overlay-title">Piece Title</div>
+                    <div class="overlay-tag">ILLUSTRATION · 2025</div>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-placeholder">[ YOUR ART ]</div>
+                <div class="gallery-overlay">
+                    <div class="overlay-title">Piece Title</div>
+                    <div class="overlay-tag">COMMISSION · 2025</div>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-placeholder">[ YOUR ART ]</div>
+                <div class="gallery-overlay">
+                    <div class="overlay-title">Piece Title</div>
+                    <div class="overlay-tag">CHARACTER · 2025</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="about-strip">
+        <p>
+            <span>[ ABOUT ]</span> — I make illustrations and characters.
+            This site I made is where I share my work, take commissions,
+            and choose to generally exist on the internet.<br>
+            <span>No algorithms. No ads. Just the signal for you and I.</span>
+        </p>
+    </div>
+
+    <footer>
+        <span>© TOTAKEKI — ALL RIGHTS RESERVED</span>
+        <div style="display:flex;gap:20px;">
+            <a href="tos.html">TOS</a>
+            <a href="commissions.html">COMMISSIONS</a>
+            <a href="mailto:totakeki@gmail.com">CONTACT</a>
+        </div>
+        <span style="font-size:11px;opacity:0.5;">SP ▪ T-120 ▪ HI-FI STEREO</span>
+    </footer>
+
+    <script>
+        function updateTime() {
+            const now = new Date();
+            const h = String(now.getHours()).padStart(2, '0');
+            const m = String(now.getMinutes()).padStart(2, '0');
+            const s = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('vcr-time').textContent = h + ':' + m + ':' + s;
+        }
+        updateTime();
+        setInterval(updateTime, 1000);
+    </script>
+    <script>
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        const bars = [
+            '#c0c0c0', '#c0c000', '#00c0c0', '#00c000',
+            '#c000c0', '#c00000', '#0000c0'
+        ];
+
+        function draw() {
+            const w = canvas.width / bars.length;
+
+            bars.forEach((color, i) => {
+                ctx.fillStyle = color;
+                ctx.fillRect(i * w, 0, w, canvas.height * 0.75);
+            });
+
+            const bottomColors = ['#0000c0', '#131313', '#c000c0', '#131313', '#00c0c0', '#131313', '#c0c0c0'];
+            bottomColors.forEach((color, i) => {
+                ctx.fillStyle = color;
+                ctx.fillRect(i * w, canvas.height * 0.75, w, canvas.height * 0.25);
+            });
+
+            for (let x = 0; x < canvas.width; x += 2) {
+                for (let y = 0; y < canvas.height; y += 2) {
+                    if (Math.random() > 0.85) {
+                        ctx.fillStyle = `rgba(255,255,255,${Math.random() * 0.15})`;
+                        ctx.fillRect(x, y, 2, 2);
+                    }
+                }
+            }
+
+            requestAnimationFrame(draw);
+        }
+
+        draw();
+    </script>
+
+
+</body>
+
+</html>

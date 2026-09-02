@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Totakeki — About</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=VT323&family=Special+Elite&family=IBM+Plex+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* About-specific styles */
+
+        .about-wrapper {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 48px 24px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* PROFILE BLOCK */
+        .profile-block {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+            margin-bottom: 56px;
+            flex-wrap: wrap;
+        }
+
+        .profile-img-wrap {
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border: 2px solid rgba(232, 160, 32, 0.4);
+            display: block;
+        }
+
+        .profile-img-placeholder {
+            width: 180px;
+            height: 180px;
+            background: #1a1610;
+            border: 2px solid rgba(232, 160, 32, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'VT323', monospace;
+            font-size: 13px;
+            color: rgba(232, 160, 32, 0.3);
+            letter-spacing: 2px;
+            text-align: center;
+            padding: 12px;
+        }
+
+        .profile-img-label {
+            font-family: 'VT323', monospace;
+            font-size: 12px;
+            color: var(--vhs-dim);
+            letter-spacing: 2px;
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        .profile-text {
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .profile-handle {
+            font-family: 'VT323', monospace;
+            font-size: 13px;
+            color: var(--vhs-amber);
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+        }
+
+        .profile-name {
+            font-family: 'Special Elite', cursive;
+            font-size: clamp(28px, 5vw, 48px);
+            color: var(--vhs-cream);
+            line-height: 1.1;
+            margin-bottom: 16px;
+            text-shadow: 1px 0 0 rgba(255, 80, 80, 0.2), -1px 0 0 rgba(80, 200, 255, 0.2);
+        }
+
+        .profile-bio {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 13px;
+            color: var(--vhs-dim);
+            line-height: 1.85;
+        }
+
+        .profile-bio span {
+            color: var(--vhs-cream);
+        }
+
+        .profile-bio a {
+            color: var(--vhs-amber);
+            text-decoration: none;
+            border-bottom: 1px solid rgba(232, 160, 32, 0.3);
+            transition: border-color 0.15s;
+        }
+
+        .profile-bio a:hover {
+            border-color: var(--vhs-amber);
+        }
+
+        /* DIVIDER */
+        .vhs-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 40px 0;
+        }
+
+        .vhs-divider span {
+            font-family: 'VT323', monospace;
+            font-size: 13px;
+            color: var(--vhs-dim);
+            letter-spacing: 3px;
+            white-space: nowrap;
+        }
+
+        .vhs-divider-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(232, 160, 32, 0.3), transparent);
+        }
+
+        /* INFO BLOCKS */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .info-block {
+            border: 1px solid rgba(232, 160, 32, 0.15);
+            border-left: 3px solid var(--vhs-amber);
+            background: rgba(232, 160, 32, 0.03);
+            padding: 24px;
+        }
+
+        .info-block-title {
+            font-family: 'VT323', monospace;
+            font-size: 16px;
+            color: var(--vhs-amber);
+            letter-spacing: 3px;
+            margin-bottom: 14px;
+        }
+
+        .info-block p {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            color: var(--vhs-dim);
+            line-height: 1.85;
+        }
+
+        .info-block p span {
+            color: var(--vhs-cream);
+        }
+
+        .tool-list {
+            list-style: none;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            color: var(--vhs-dim);
+            line-height: 2;
+        }
+
+        .tool-list li::before {
+            content: '▸ ';
+            color: var(--vhs-amber);
+        }
+
+        .tool-list li span {
+            color: var(--vhs-cream);
+        }
+
+        /* SOCIALS */
+        .socials-block {
+            margin-bottom: 40px;
+        }
+
+        .socials-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: fit-content;
+            margin-bottom: 8px;
+            font-family: 'VT323', monospace;
+            font-size: 15px;
+            letter-spacing: 2px;
+            color: var(--vhs-dim);
+            text-decoration: none;
+            padding: 8px 16px;
+            border: 1px solid rgba(232, 160, 32, 0.2);
+            transition: all 0.15s;
+        }
+
+        .social-link:hover {
+            color: var(--vhs-amber);
+            border-color: rgba(232, 160, 32, 0.6);
+            background: rgba(232, 160, 32, 0.05);
+        }
+
+        .social-symbol {
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        /* CONTACT */
+        .contact-block {
+            border: 1px solid rgba(232, 160, 32, 0.15);
+            background: rgba(232, 160, 32, 0.02);
+            padding: 28px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .contact-text p {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            color: var(--vhs-dim);
+            line-height: 1.8;
+            max-width: 420px;
+        }
+
+        .contact-text p span {
+            color: var(--vhs-cream);
+        }
+
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'VT323', monospace;
+            font-size: 16px;
+            letter-spacing: 2px;
+            color: var(--vhs-bg);
+            background: var(--vhs-amber);
+            border: none;
+            padding: 10px 24px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: opacity 0.15s;
+            white-space: nowrap;
+        }
+
+        .contact-btn:hover {
+            opacity: 0.85;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="bg-canvas" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;opacity:0.3;"></canvas>
+
+    <div class="topbar">
+        <div class="rec">
+            <div class="rec-dot"></div> REC
+        </div>
+        <div class="time" id="vcr-time">00:00:00</div>
+        <div class="ch">CH 03 ▪ SP</div>
+    </div>
+
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="gallery.html">GALLERY</a>
+        <a href="about.html" class="active">ABOUT</a>
+        <a href="commissions.html">COMMISSIONS</a>
+        <a href="queue.html">QUEUE</a>
+        <a href="tos.html">TOS</a>
+    </nav>
+
+    <div class="about-wrapper">
+
+        <!-- PROFILE -->
+        <div class="profile-block">
+            <div class="profile-img-wrap">
+                <!-- Replace the placeholder below with:
+                     <img class="profile-img" src="assets/images/avatar.jpg" alt="Totakeki"> -->
+                <div class="profile-img-placeholder">[ YOUR PHOTO OR AVATAR ]</div>
+                <div class="profile-img-label">[ TOTAKEKI ]</div>
+            </div>
+            <div class="profile-text">
+                <div class="profile-handle">[ TRANSMISSION: ABOUT ]</div>
+                <h1 class="profile-name">Hi, I'm Tanos.</h1>
+                <p class="profile-bio">
+                    Also known as <span>Totakeki, or Totakun</span> I'm a furry artist and illustrator who makes
+                    <span>character art,
+                        fan pieces, and original work,</span> mostly digital, but always from my soul and heart. I've
+                    been drawing for as long as I can remember, starting out with pencil and paper before eventually
+                    finding my way to a tablet and screen.<br><br>
+                    This site is my little corner of the internet, a place to share what I make,
+                    take commissions, and exist on the internet on my own terms.<br>
+
+                    <span>No ads, no noise. Just my work from me to you.</span><br><br>
+
+                    I'm originally from San Antonio Texas, and spent about 20 years there, going to school, growing,
+                    working, and making my own path until I decided to move to Washington State.
+                </p>
+
+                <!-- Add your own personal touch here — where you're from, what drives you, etc. -->
+                </p>
+            </div>
+        </div>
+
+        <div class="vhs-divider">
+            <span>[ THE WORK ]</span>
+            <div class="vhs-divider-line"></div>
+        </div>
+
+        <!-- INFO GRID -->
+        <div class="info-grid">
+
+            <div class="info-block">
+                <div class="info-block-title">WHAT I MAKE</div>
+                <p>
+                    My work usually spans <span>character illustrations, fan art, YCH's, original worlds and
+                        characters,</span> and
+                    <span>sticker designs.</span> I'm drawn to expressive faces, nice linework,
+                    and scenes with a little bit of mood or story behind them.<br><br>
+                    Commissions are <span>OPEN!</span> — Check the commissions page for current availability and
+                    pricing.
+                </p>
+            </div>
+
+            <!-- How I Started Paragraph -->
+            <div class="info-block">
+                <div class="info-block-title">HOW I STARTED</div>
+                <p>I've been making art since I was young, it started from doodles on paper in school to distract
+                    myself from actually studying, and as a way to <span>process things and tell stories</span> when
+                    words didn't quite cut it. Over time it became something I wanted to share so I made this
+                    website.<br><br>
+                    <!-- Fill in your own origin story here -->
+                    Starting from paper and pencil, digital art opened up a whole new side of my practice and I haven't
+                    looked back. (I still like to doodle on paper sometimes though!)
+                </p>
+            </div>
+
+            <!-- Tools I Use Paragraph -->
+            <div class="info-block">
+                <div class="info-block-title">TOOLS I USE</div>
+                <ul class="tool-list">
+                    <li><span>XP-Pen Artist 12 Pro</span> — Main Drawing Tablet</li>
+                    <li><span>Clip Studio Paint </span> — Main Drawing Program</li>
+                    <li><span>iPad</span> — Secondary Drawing Device</li>
+                    <li><span>Procreate</span> — Secondary Drawing App</li>
+                    <!-- Add or remove tools as needed -->
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="vhs-divider">
+            <span>[ FIND ME ]</span>
+            <div class="vhs-divider-line"></div>
+        </div>
+
+        <!-- SOCIALS -->
+        <div class="socials-block">
+            <div class="socials-grid">
+                <!-- Replace # with your actual profile URLs -->
+                <a class="social-link" href="#" target="_blank" rel="noopener noreferrer">
+                    <span class="social-symbol">✦</span> TELEGRAM CHANNEL
+                </a>
+                <a class="social-link" href="#" target="_blank" rel="noopener noreferrer">
+                    <span class="social-symbol">✦</span> TWITTER / X
+                </a>
+                <a class="social-link" href="#" target="_blank" rel="noopener noreferrer">
+                    <span class="social-symbol">✦</span> BLUESKY
+                </a>
+                <a class="social-link" href="#" target="_blank" rel="noopener noreferrer">
+                    <span class="social-symbol">✦</span> TIKTOK
+                </a>
+                <!-- <a class="social-link" href="#" target="_blank" rel="noopener noreferrer">
+                    <span class="social-symbol">✦</span> INSTAGRAM -->
+                </a>
+                <a class="social-link" href="#" target="_blank" rel="noopener noreferrer">
+                    <span class="social-symbol">✦</span> FURAFFINITY
+                </a>
+                <a class="social-link" href="#" target="_blank" rel="noopener noreferrer">
+                    <span class="social-symbol">✦</span> DISCORD
+                </a>
+                <!-- <a class="social-link" href="#" target="_blank" rel="noopener noreferrer">
+                    <span class="social-symbol">✦</span> E621
+                </a> -->
+            </div>
+        </div>
+
+        <div class="vhs-divider">
+            <span>[ CONTACT ]</span>
+            <div class="vhs-divider-line"></div>
+        </div>
+
+        <!-- CONTACT -->
+        <div class="contact-block">
+            <div class="contact-text">
+                <p>
+                    <span>For commission inquiries, business questions, or just to say hi, feel free to reach
+                        out!</span> I'm always happy to connect with fellow art lovers, potential clients, or anyone
+                    curious about my work.<br><br>
+
+                    <span>Telegram is the best way to reach me!</span> But email is also an option. I try to respond
+                    within a few days but that can vary, DMs on my social media also work!
+                </p>
+            </div>
+            <a class="contact-btn" href="mailto:totakeki@gmail.com">
+                ✉ SEND A MESSAGE
+            </a>
+        </div>
+
+    </div>
+
+    <footer>
+        <span>© TOTAKEKI — ALL RIGHTS RESERVED</span>
+        <div style="display:flex;gap:20px;">
+            <a href="tos.html">TOS</a>
+            <a href="commissions.html">COMMISSIONS</a>
+            <a href="mailto:totakeki@gmail.com">CONTACT</a>
+        </div>
+        <span style="font-size:11px;opacity:0.5;">SP ▪ T-120 ▪ HI-FI STEREO</span>
+    </footer>
+
+    <script>
+        function updateTime() {
+            const now = new Date();
+            const h = String(now.getHours()).padStart(2, '0');
+            const m = String(now.getMinutes()).padStart(2, '0');
+            const s = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('vcr-time').textContent = h + ':' + m + ':' + s;
+        }
+        updateTime();
+        setInterval(updateTime, 1000);
+    </script>
+
+    <script>
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        resize();
+        window.addEventListener('resize', resize);
+        const bars = ['#c0c0c0', '#c0c000', '#00c0c0', '#00c000', '#c000c0', '#c00000', '#0000c0'];
+        function draw() {
+            const w = canvas.width / bars.length;
+            bars.forEach((color, i) => { ctx.fillStyle = color; ctx.fillRect(i * w, 0, w, canvas.height * 0.75); });
+            const bc = ['#0000c0', '#131313', '#c000c0', '#131313', '#00c0c0', '#131313', '#c0c0c0'];
+            bc.forEach((color, i) => { ctx.fillStyle = color; ctx.fillRect(i * w, canvas.height * 0.75, w, canvas.height * 0.25); });
+            for (let x = 0; x < canvas.width; x += 2) {
+                for (let y = 0; y < canvas.height; y += 2) {
+                    if (Math.random() > 0.85) { ctx.fillStyle = `rgba(255,255,255,${Math.random() * 0.15})`; ctx.fillRect(x, y, 2, 2); }
+                }
+            }
+            requestAnimationFrame(draw);
+        }
+        draw();
+    </script>
+
+</body>
+
+</html>

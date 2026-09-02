@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Totakeki — Terms of Service</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=VT323&family=Special+Elite&family=IBM+Plex+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .tos-wrapper {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 48px 24px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .tos-intro {
+            padding: 24px 28px;
+            border: 1px solid rgba(232, 160, 32, 0.2);
+            border-left: 3px solid var(--vhs-amber);
+            background: rgba(232, 160, 32, 0.03);
+            margin-bottom: 48px;
+        }
+
+        .tos-intro p {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 13px;
+            color: var(--vhs-dim);
+            line-height: 1.85;
+        }
+
+        .tos-intro p span {
+            color: var(--vhs-cream);
+        }
+
+        .tos-intro .handle-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .handle-link {
+            font-family: 'VT323', monospace;
+            font-size: 14px;
+            letter-spacing: 1px;
+            color: var(--vhs-dim);
+            text-decoration: none;
+            padding: 5px 12px;
+            border: 1px solid rgba(232, 160, 32, 0.2);
+            transition: all 0.15s;
+        }
+
+        .handle-link:hover {
+            color: var(--vhs-amber);
+            border-color: rgba(232, 160, 32, 0.5);
+        }
+
+        /* DIVIDER */
+        .vhs-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 40px 0 24px;
+        }
+
+        .vhs-divider span {
+            font-family: 'VT323', monospace;
+            font-size: 13px;
+            color: var(--vhs-dim);
+            letter-spacing: 3px;
+            white-space: nowrap;
+        }
+
+        .vhs-divider-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(232, 160, 32, 0.3), transparent);
+        }
+
+        /* TOS SECTIONS */
+        .tos-section {
+            margin-bottom: 40px;
+        }
+
+        .tos-section p {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            color: var(--vhs-dim);
+            line-height: 1.9;
+            margin-bottom: 12px;
+        }
+
+        .tos-section p span {
+            color: var(--vhs-cream);
+        }
+
+        .tos-list {
+            list-style: none;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            color: var(--vhs-dim);
+            line-height: 2.1;
+        }
+
+        .tos-list li::before {
+            content: '▸ ';
+            color: var(--vhs-amber);
+        }
+
+        .tos-list li span {
+            color: var(--vhs-cream);
+        }
+
+        .tos-list.warn li::before {
+            content: '✕ ';
+            color: var(--vhs-red);
+        }
+
+        /* PRICING TABLE */
+        .price-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .price-card {
+            border: 1px solid rgba(232, 160, 32, 0.15);
+            background: rgba(232, 160, 32, 0.02);
+            padding: 16px;
+        }
+
+        .price-card-type {
+            font-family: 'VT323', monospace;
+            font-size: 15px;
+            color: var(--vhs-amber);
+            letter-spacing: 2px;
+            margin-bottom: 4px;
+        }
+
+        .price-card-amount {
+            font-family: 'Special Elite', cursive;
+            font-size: 22px;
+            color: var(--vhs-cream);
+        }
+
+        .price-card-amount span {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            color: var(--vhs-dim);
+        }
+
+        .price-card-note {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+            color: var(--vhs-dim);
+            margin-top: 4px;
+            line-height: 1.6;
+        }
+
+        /* RENDER TYPES */
+        .render-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .render-badge {
+            font-family: 'VT323', monospace;
+            font-size: 14px;
+            letter-spacing: 2px;
+            padding: 6px 14px;
+            border: 1px solid rgba(232, 160, 32, 0.25);
+            color: var(--vhs-dim);
+        }
+
+        .render-badge span {
+            color: var(--vhs-amber);
+        }
+
+        /* WORKFLOW STEPS */
+        .workflow-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 0;
+            border: 1px solid rgba(232, 160, 32, 0.15);
+            margin-bottom: 16px;
+        }
+
+        .workflow-step {
+            padding: 20px 16px;
+            border-right: 1px solid rgba(232, 160, 32, 0.15);
+        }
+
+        .workflow-step:last-child {
+            border-right: none;
+        }
+
+        .workflow-num {
+            font-family: 'VT323', monospace;
+            font-size: 28px;
+            color: rgba(232, 160, 32, 0.2);
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+
+        .workflow-title {
+            font-family: 'VT323', monospace;
+            font-size: 14px;
+            color: var(--vhs-amber);
+            letter-spacing: 2px;
+            margin-bottom: 6px;
+        }
+
+        .workflow-desc {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            color: var(--vhs-dim);
+            line-height: 1.7;
+        }
+
+        /* PAYMENT BLOCK */
+        .payment-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .payment-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'VT323', monospace;
+            font-size: 15px;
+            letter-spacing: 2px;
+            color: var(--vhs-bg);
+            background: var(--vhs-amber);
+            text-decoration: none;
+            padding: 9px 20px;
+            transition: opacity 0.15s;
+        }
+
+        .payment-link:hover {
+            opacity: 0.85;
+        }
+
+        /* NOTICE BLOCK */
+        .notice-block {
+            padding: 20px 24px;
+            border: 1px solid rgba(192, 48, 32, 0.3);
+            border-left: 3px solid var(--vhs-red);
+            background: rgba(192, 48, 32, 0.04);
+            margin-bottom: 16px;
+        }
+
+        .notice-block p {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            color: var(--vhs-dim);
+            line-height: 1.85;
+        }
+
+        .notice-block p span {
+            color: var(--vhs-cream);
+        }
+
+        /* AGREE FOOTER */
+        .agree-block {
+            padding: 28px 32px;
+            border: 1px solid rgba(232, 160, 32, 0.2);
+            background: rgba(232, 160, 32, 0.03);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 48px;
+        }
+
+        .agree-block p {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            color: var(--vhs-dim);
+            line-height: 1.8;
+            max-width: 460px;
+        }
+
+        .agree-block p span {
+            color: var(--vhs-cream);
+        }
+
+        .agree-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'VT323', monospace;
+            font-size: 15px;
+            letter-spacing: 2px;
+            color: var(--vhs-bg);
+            background: var(--vhs-amber);
+            border: none;
+            padding: 10px 24px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: opacity 0.15s;
+            white-space: nowrap;
+        }
+
+        .agree-btn:hover {
+            opacity: 0.85;
+        }
+
+        @media (max-width: 600px) {
+            .workflow-steps {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .workflow-step {
+                border-bottom: 1px solid rgba(232, 160, 32, 0.15);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="bg-canvas" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;opacity:0.3;"></canvas>
+
+    <div class="topbar">
+        <div class="rec">
+            <div class="rec-dot"></div> REC
+        </div>
+        <div class="time" id="vcr-time">00:00:00</div>
+        <div class="ch">CH 03 ▪ SP</div>
+    </div>
+
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="gallery.html">GALLERY</a>
+        <a href="about.html">ABOUT</a>
+        <a href="commissions.html">COMMISSIONS</a>
+        <a href="queue.html">QUEUE</a>
+        <a href="tos.html" class="active">TOS</a>
+    </nav>
+
+    <div class="tos-wrapper">
+
+        <div class="section" style="padding:0 0 0;">
+            <div class="section-header">
+                <span class="section-title">TERMS OF SERVICE</span>
+                <div class="section-line"></div>
+            </div>
+        </div>
+
+        <!-- INTRO -->
+        <div class="tos-intro">
+            <p>
+                Hello and welcome! My name is <span>Totakeki</span> — please refer to me as <span>Tota</span> or
+                <span>Tanos</span>.
+                I'm a furry artist hobbyist focused on improving my craft and currently open for commissions.
+                Please read these terms carefully before reaching out.
+                <span>Submitting a commission request means you agree to everything listed here.</span>
+            </p>
+            <div class="handle-row">
+                <a class="handle-link" href="https://www.furaffinity.net/user/totakeki" target="_blank"
+                    rel="noopener">FURAFFINITY</a>
+                <a class="handle-link" href="https://twitter.com/KunTota" target="_blank" rel="noopener">TWITTER / X</a>
+                <a class="handle-link" href="http://t.me/Totakun" target="_blank" rel="noopener">TELEGRAM ✦
+                    PREFERRED</a>
+                <a class="handle-link" href="https://trello.com/b/JEJjIwAI/art-commissions-board" target="_blank"
+                    rel="noopener">QUEUE (TRELLO)</a>
+                <a class="handle-link" href="https://forms.gle/y61ULc6iAi5vPVc98" target="_blank"
+                    rel="noopener">COMMISSION FORM</a>
+            </div>
+        </div>
+
+        <!-- GENERAL REQUIREMENTS -->
+        <div class="vhs-divider"><span>[ GENERAL REQUIREMENTS ]</span>
+            <div class="vhs-divider-line"></div>
+        </div>
+        <div class="tos-section">
+            <ul class="tos-list">
+                <li>Clients must be <span>18 or older</span> to inquire or commission me.</li>
+                <li>I reserve the right to <span>decline any commission</span> for any reason, including subject matter
+                    that makes me uncomfortable.</li>
+                <li>Submitting a request means you <span>agree to these Terms of Service.</span></li>
+                <li>References are <span>required for full renders</span> and strongly preferred for all commissions.
+                </li>
+                <li>I will not hold slots or wait longer than <span>two weeks</span> for payment or responses unless
+                    notified in advance.</li>
+                <li>Deadlines must be <span>discussed upfront.</span> Rush fees may apply.</li>
+                <li>Typical turnaround is <span>2–6 weeks</span> depending on complexity and queue. This is an estimate,
+                    not a guarantee.</li>
+            </ul>
+        </div>
+
+        <!-- WILL / WON'T -->
+        <!-- <div class="vhs-divider"><span>[ WILL / WON'T DRAW ]</span>
+            <div class="vhs-divider-line"></div>
+        </div>
+        <div class="tos-section">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                <div>
+                    <div
+                        style="font-family:'VT323',monospace;font-size:15px;color:var(--vhs-amber);letter-spacing:2px;margin-bottom:12px;">
+                        ✓ WILL DRAW</div>
+                    <ul class="tos-list">
+                        <li>Feral &amp; anthro characters</li>
+                        <li>Canines, felines, dragons, aliens &amp; similar</li>
+                        <li>Clothing &amp; jewelry <span>(selective)</span></li>
+                        <li>Light bloodshed</li>
+                        <li>Tasteful / soft hyper</li>
+                    </ul>
+                </div>
+                <div>
+                    <div
+                        style="font-family:'VT323',monospace;font-size:15px;color:var(--vhs-red);letter-spacing:2px;margin-bottom:12px;">
+                        ✕ WON'T DRAW</div>
+                    <ul class="tos-list warn">
+                        <li>Underage characters <span>(in any context)</span></li>
+                        <li>Scat or watersports</li>
+                        <li>Babyfur / diaper content</li>
+                        <li>Gore or excessive blood</li>
+                        <li>Racist, hateful, or abusive imagery</li>
+                        <li>Vore</li>
+                    </ul>
+                    <p
+                        style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--vhs-dim);margin-top:8px;">
+                        This list may be updated over time.</p>
+                </div>
+            </div>
+        </div> -->
+
+        <!-- PRICING -->
+        <div class="vhs-divider"><span>[ PRICING ]</span>
+            <div class="vhs-divider-line"></div>
+        </div>
+        <div class="tos-section">
+            <p>All prices are <span>base prices in USD</span> and may increase due to complexity. Full pricing and tier
+                details are on the <a href="commissions.html"
+                    style="color:var(--vhs-amber);text-decoration:none;border-bottom:1px solid rgba(232,160,32,0.3);">commissions
+                    page</a>.</p>
+            <ul class="tos-list" style="margin-top:12px;">
+                <li>Headshot from <span>$15</span> · Half body from <span>$25</span> · Full body from <span>$35</span>
+                </li>
+                <li>Reference sheets from <span>$85</span> · Stickers <span>$15 each</span> (5 for $50)</li>
+                <li>Extra characters: <span>+50% of base price</span> per character</li>
+                <li>Complex designs, detailed backgrounds, and alternate versions may incur extra charges</li>
+                <li><span>You will always be informed before additional charges apply.</span></li>
+            </ul>
+        </div>
+
+        <!-- PAYMENT -->
+        <div class="vhs-divider"><span>[ PAYMENT ]</span>
+            <div class="vhs-divider-line"></div>
+        </div>
+        <div class="tos-section">
+            <p><span>Full payment is required upfront</span> before work begins.</p>
+            <div class="payment-row">
+                <a class="payment-link" href="http://paypal.me/Totakeki" target="_blank" rel="noopener">✦ PAYPAL</a>
+                <a class="payment-link" href="https://venmo.com/gonzalezgreg091" target="_blank" rel="noopener">✦
+                    VENMO</a>
+            </div>
+        </div>
+
+        <!-- RULES & POLICIES -->
+        <div class="vhs-divider"><span>[ RULES & POLICIES ]</span>
+            <div class="vhs-divider-line"></div>
+        </div>
+        <div class="tos-section">
+            <ul class="tos-list">
+                <li>WIPs provided during sketch phase. <span>Major edits after completion are limited to errors on my
+                        part.</span></li>
+                <li><span>Commercial use is not permitted</span> unless explicitly discussed and agreed upon in writing.
+                </li>
+                <li>You may <span>repost commissioned art</span> with proper credit.</li>
+                <li>I retain the right to <span>display commissioned work</span> in my portfolio and on social media.
+                </li>
+                <li>Source files are kept temporarily but are <span>not guaranteed long-term.</span></li>
+            </ul>
+        </div>
+
+        <!-- REFUNDS & BLACKLISTING -->
+        <div class="vhs-divider"><span>[ REFUNDS & BLACKLISTING ]</span>
+            <div class="vhs-divider-line"></div>
+        </div>
+        <div class="tos-section">
+            <div class="notice-block">
+                <p>
+                    Refunds may be offered in cases of <span>major delays, emergencies, or technical issues.</span>
+                    Harassment, chargeback abuse, or deliberate rule violations may result in
+                    <span>cancellation and refusal of future commissions.</span>
+                </p>
+            </div>
+        </div>
+
+        <!-- AGREE FOOTER -->
+        <div class="agree-block">
+            <p>
+                By submitting a commission request, you confirm that you have read and agree to
+                <span>all terms listed on this page.</span> Questions? Reach out before commissioning.
+            </p>
+            <a class="agree-btn" href="https://forms.gle/y61ULc6iAi5vPVc98" target="_blank" rel="noopener">
+                ✦ OPEN COMMISSION FORM
+            </a>
+        </div>
+
+    </div>
+
+    <footer>
+        <span>© TOTAKEKI — ALL RIGHTS RESERVED</span>
+        <div style="display:flex;gap:20px;">
+            <a href="tos.html">TOS</a>
+            <a href="commissions.html">COMMISSIONS</a>
+            <a href="/cdn-cgi/l/email-protection#c3b7acb7a2a8a6a8aa83a4aea2aaafeda0acae">CONTACT</a>
+        </div>
+        <span style="font-size:11px;opacity:0.5;">SP ▪ T-120 ▪ HI-FI STEREO</span>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+    <script>
+        function updateTime() {
+            const now = new Date();
+            const h = String(now.getHours()).padStart(2, '0');
+            const m = String(now.getMinutes()).padStart(2, '0');
+            const s = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('vcr-time').textContent = h + ':' + m + ':' + s;
+        }
+        updateTime();
+        setInterval(updateTime, 1000);
+    </script>
+
+    <script>
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        resize();
+        window.addEventListener('resize', resize);
+        const bars = ['#c0c0c0', '#c0c000', '#00c0c0', '#00c000', '#c000c0', '#c00000', '#0000c0'];
+        function draw() {
+            const w = canvas.width / bars.length;
+            bars.forEach((color, i) => { ctx.fillStyle = color; ctx.fillRect(i * w, 0, w, canvas.height * 0.75); });
+            const bc = ['#0000c0', '#131313', '#c000c0', '#131313', '#00c0c0', '#131313', '#c0c0c0'];
+            bc.forEach((color, i) => { ctx.fillStyle = color; ctx.fillRect(i * w, canvas.height * 0.75, w, canvas.height * 0.25); });
+            for (let x = 0; x < canvas.width; x += 2) {
+                for (let y = 0; y < canvas.height; y += 2) {
+                    if (Math.random() > 0.85) { ctx.fillStyle = `rgba(255,255,255,${Math.random() * 0.15})`; ctx.fillRect(x, y, 2, 2); }
+                }
+            }
+            requestAnimationFrame(draw);
+        }
+        draw();
+    </script>
+
+</body>
+
+</html>

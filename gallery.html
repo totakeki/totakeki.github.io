@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Totakeki — Gallery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=VT323&family=Special+Elite&family=IBM+Plex+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 24px 24px 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .filter-btn {
+            font-family: 'VT323', monospace;
+            font-size: 15px;
+            letter-spacing: 2px;
+            padding: 6px 16px;
+            border: 1px solid rgba(232, 160, 32, 0.25);
+            background: transparent;
+            color: var(--vhs-dim);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .filter-btn:hover {
+            color: var(--vhs-amber);
+            border-color: rgba(232, 160, 32, 0.6);
+        }
+
+        .filter-btn.active {
+            color: var(--vhs-bg);
+            background: var(--vhs-amber);
+            border-color: var(--vhs-amber);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px;
+            padding: 24px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1/1;
+            background: #1a1610;
+            border: 1px solid rgba(232, 160, 32, 0.15);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .gallery-item:hover {
+            border-color: rgba(232, 160, 32, 0.6);
+            transform: scale(1.02);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-item .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(10, 10, 8, 0.85);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.2s;
+            gap: 6px;
+            padding: 12px;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .overlay-title {
+            font-family: 'Special Elite', cursive;
+            font-size: 18px;
+            color: var(--vhs-cream);
+            text-align: center;
+        }
+
+        .overlay-tag {
+            font-family: 'VT323', monospace;
+            font-size: 13px;
+            color: var(--vhs-amber);
+            letter-spacing: 2px;
+        }
+
+        .overlay-hint {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            color: var(--vhs-dim);
+            margin-top: 4px;
+        }
+
+        .gallery-item.hidden {
+            display: none;
+        }
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 5, 4, 0.95);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s;
+        }
+
+        .lightbox.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .lightbox-inner {
+            position: relative;
+            max-width: 90vw;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 75vh;
+            object-fit: contain;
+            border: 2px solid rgba(232, 160, 32, 0.2);
+        }
+
+        .lightbox-info {
+            text-align: center;
+        }
+
+        .lightbox-title {
+            font-family: 'Special Elite', cursive;
+            font-size: 20px;
+            color: var(--vhs-cream);
+            margin-bottom: 4px;
+        }
+
+        .lightbox-meta {
+            font-family: 'VT323', monospace;
+            font-size: 15px;
+            color: var(--vhs-amber);
+            letter-spacing: 2px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            font-family: 'VT323', monospace;
+            font-size: 20px;
+            color: var(--vhs-dim);
+            background: none;
+            border: none;
+            cursor: pointer;
+            letter-spacing: 2px;
+            transition: color 0.15s;
+        }
+
+        .lightbox-close:hover {
+            color: var(--vhs-amber);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-family: 'VT323', monospace;
+            font-size: 28px;
+            color: var(--vhs-dim);
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: color 0.15s;
+            padding: 8px;
+        }
+
+        .lightbox-nav:hover {
+            color: var(--vhs-amber);
+        }
+
+        .lightbox-prev {
+            left: -48px;
+        }
+
+        .lightbox-next {
+            right: -48px;
+        }
+
+        .empty-state {
+            grid-column: 1/-1;
+            text-align: center;
+            padding: 60px 24px;
+            font-family: 'VT323', monospace;
+            font-size: 18px;
+            color: var(--vhs-dim);
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="bg-canvas" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;opacity:0.3;"></canvas>
+    <div class="topbar">
+        <div class="rec">
+            <div class="rec-dot"></div> REC
+        </div>
+        <div class="time" id="vcr-time">00:00:00</div>
+        <div class="ch">CH 03 &#9642; SP</div>
+    </div>
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="gallery.html" class="active">GALLERY</a>
+        <a href="about.html">ABOUT</a>
+        <a href="commissions.html">COMMISSIONS</a>
+        <a href="queue.html">QUEUE</a>
+        <a href="tos.html">TOS</a>
+    </nav>
+    <div class="section" style="padding-bottom:0;">
+        <div class="section-header">
+            <span class="section-title">GALLERY</span>
+            <div class="section-line"></div>
+        </div>
+    </div>
+    <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">ALL</button>
+        <button class="filter-btn" data-filter="character">CHARACTER ART</button>
+        <button class="filter-btn" data-filter="fanart">FAN ART</button>
+        <button class="filter-btn" data-filter="ych">YCH'S</button>
+        <button class="filter-btn" data-filter="original">ORIGINALS</button>
+        <button class="filter-btn" data-filter="sticker">STICKERS</button>
+        <button class="filter-btn" data-filter="commission">COMMISSIONS</button>
+        <button class="filter-btn" data-filter="sketch">SKETCHES</button>
+        <button class="filter-btn" data-filter="wip">WIPs</button>
+        <button class="filter-btn" data-filter="other">OTHER</button>
+    </div>
+    <div class="gallery-grid" id="gallery">
+
+        <div class="gallery-item" data-category="sticker" data-title="BEEG Juice" data-tag="STICKER · 03/20/2026"
+            data-date="03/20/2026">
+            <img src="assets/images/BEEG Juice" alt="BEEG Juice" loading="lazy">
+            <div class="gallery-overlay">
+                <div class="overlay-title">BEEG Juice</div>
+                <div class="overlay-tag">STICKER · 03/20/2026</div>
+                <div class="overlay-hint">[ click to view ]</div>
+            </div>
+        </div>
+    </div>
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-inner">
+            <button class="lightbox-close" id="lightbox-close">[ CLOSE &#10005; ]</button>
+            <button class="lightbox-nav lightbox-prev" id="lightbox-prev">&#9664;</button>
+            <button class="lightbox-nav lightbox-next" id="lightbox-next">&#9654;</button>
+            <div id="lightbox-content"></div>
+            <div class="lightbox-info">
+                <div class="lightbox-title" id="lightbox-title"></div>
+                <div class="lightbox-meta" id="lightbox-meta"></div>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <span>&#169; TOTAKEKI &#8212; ALL RIGHTS RESERVED</span>
+        <div style="display:flex;gap:20px;">
+            <a href="tos.html">TOS</a>
+            <a href="commissions.html">COMMISSIONS</a>
+            <a href="mailto:totakeki@gmail.com">CONTACT</a>
+        </div>
+        <span style="font-size:11px;opacity:0.5;">SP &#9642; T-120 &#9642; HI-FI STEREO</span>
+    </footer>
+    <script>
+        function updateTime() { const n = new Date(), h = String(n.getHours()).padStart(2, '0'), m = String(n.getMinutes()).padStart(2, '0'), s = String(n.getSeconds()).padStart(2, '0'); document.getElementById('vcr-time').textContent = h + ':' + m + ':' + s; }
+        updateTime(); setInterval(updateTime, 1000);
+    </script>
+    <script>
+        const canvas = document.getElementById('bg-canvas'), ctx = canvas.getContext('2d');
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        resize(); window.addEventListener('resize', resize);
+        const bars = ['#c0c0c0', '#c0c000', '#00c0c0', '#00c000', '#c000c0', '#c00000', '#0000c0'];
+        function draw() {
+            const w = canvas.width / bars.length;
+            bars.forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(i * w, 0, w, canvas.height * 0.75); });
+            const bc = ['#0000c0', '#131313', '#c000c0', '#131313', '#00c0c0', '#131313', '#c0c0c0'];
+            bc.forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(i * w, canvas.height * 0.75, w, canvas.height * 0.25); });
+            for (let x = 0; x < canvas.width; x += 2)for (let y = 0; y < canvas.height; y += 2)
+                if (Math.random() > 0.85) { ctx.fillStyle = 'rgba(255,255,255,' + Math.random() * 0.15 + ')'; ctx.fillRect(x, y, 2, 2); }
+            requestAnimationFrame(draw);
+        }
+        draw();
+    </script>
+    <script>
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const items = document.querySelectorAll('.gallery-item');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const f = btn.dataset.filter;
+                items.forEach(item => { item.classList.toggle('hidden', f !== 'all' && item.dataset.category !== f); });
+            });
+        });
+        const lightbox = document.getElementById('lightbox');
+        const lightboxContent = document.getElementById('lightbox-content');
+        const lightboxTitle = document.getElementById('lightbox-title');
+        const lightboxMeta = document.getElementById('lightbox-meta');
+        let currentIndex = 0, visibleItems = [];
+        function getVisible() { return [...document.querySelectorAll('.gallery-item:not(.hidden)')]; }
+        function openLightbox(idx) { visibleItems = getVisible(); currentIndex = idx; showItem(currentIndex); lightbox.classList.add('open'); }
+        function showItem(idx) {
+            const item = visibleItems[idx];
+            const img = item.querySelector('img');
+            lightboxContent.innerHTML = img ? '<img class="lightbox-img" src="' + img.src + '" alt="' + item.dataset.title + '">' : '<div style="width:600px;max-width:80vw;height:400px;display:flex;align-items:center;justify-content:center;font-family:VT323,monospace;color:rgba(232,160,32,0.3);font-size:20px;letter-spacing:3px;">[ NO IMAGE ]</div>';
+            lightboxTitle.textContent = item.dataset.title;
+            lightboxMeta.textContent = item.dataset.tag;
+        }
+        function closeLightbox() { lightbox.classList.remove('open'); }
+        items.forEach((item, i) => { item.addEventListener('click', () => { visibleItems = getVisible(); openLightbox(visibleItems.indexOf(item)); }); });
+        document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+        document.getElementById('lightbox-prev').addEventListener('click', () => { currentIndex = (currentIndex - 1 + visibleItems.length) % visibleItems.length; showItem(currentIndex); });
+        document.getElementById('lightbox-next').addEventListener('click', () => { currentIndex = (currentIndex + 1) % visibleItems.length; showItem(currentIndex); });
+        lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+        document.addEventListener('keydown', e => {
+            if (!lightbox.classList.contains('open')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') { currentIndex = (currentIndex - 1 + visibleItems.length) % visibleItems.length; showItem(currentIndex); }
+            if (e.key === 'ArrowRight') { currentIndex = (currentIndex + 1) % visibleItems.length; showItem(currentIndex); }
+        });
+    </script>
+</body>
+
+</html>

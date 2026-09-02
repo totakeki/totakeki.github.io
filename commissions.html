@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Totakeki — Commissions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=VT323&family=Special+Elite&family=IBM+Plex+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .comm-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 48px 24px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* STATUS BANNER */
+        .status-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 20px 28px;
+            border: 1px solid rgba(232, 160, 32, 0.3);
+            background: rgba(232, 160, 32, 0.04);
+            margin-bottom: 48px;
+        }
+
+        .status-banner-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .status-indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--vhs-amber);
+            animation: blink 2s ease-in-out infinite;
+        }
+
+        .status-indicator.closed {
+            background: var(--vhs-red);
+        }
+
+        .status-text {
+            font-family: 'VT323', monospace;
+            font-size: 20px;
+            color: var(--vhs-amber);
+            letter-spacing: 3px;
+        }
+
+        .status-note {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            color: var(--vhs-dim);
+        }
+
+        .status-cta {
+            font-family: 'VT323', monospace;
+            font-size: 15px;
+            letter-spacing: 2px;
+            color: var(--vhs-bg);
+            background: var(--vhs-amber);
+            border: none;
+            padding: 10px 24px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: opacity 0.15s;
+            white-space: nowrap;
+        }
+
+        .status-cta:hover {
+            opacity: 0.85;
+        }
+
+        /* VHSDIVIDER */
+        .vhs-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 40px 0 28px;
+        }
+
+        .vhs-divider span {
+            font-family: 'VT323', monospace;
+            font-size: 13px;
+            color: var(--vhs-dim);
+            letter-spacing: 3px;
+            white-space: nowrap;
+        }
+
+        .vhs-divider-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(232, 160, 32, 0.3), transparent);
+        }
+
+        /* TIER TABS */
+        .tier-tabs {
+            display: flex;
+            gap: 0;
+            margin-bottom: 24px;
+            border-bottom: 1px solid rgba(232, 160, 32, 0.15);
+        }
+
+        .tier-tab {
+            font-family: 'VT323', monospace;
+            font-size: 15px;
+            letter-spacing: 2px;
+            color: var(--vhs-dim);
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            padding: 10px 24px;
+            cursor: pointer;
+            transition: all 0.15s;
+            margin-bottom: -1px;
+        }
+
+        .tier-tab:hover {
+            color: var(--vhs-amber);
+        }
+
+        .tier-tab.active {
+            color: var(--vhs-amber);
+            border-bottom-color: var(--vhs-amber);
+        }
+
+        /* PRICING GRID */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .pricing-card {
+            border: 1px solid rgba(232, 160, 32, 0.15);
+            background: rgba(232, 160, 32, 0.02);
+            padding: 20px;
+            transition: border-color 0.2s;
+        }
+
+        .pricing-card:hover {
+            border-color: rgba(232, 160, 32, 0.4);
+        }
+
+        .pricing-type {
+            font-family: 'VT323', monospace;
+            font-size: 17px;
+            color: var(--vhs-amber);
+            letter-spacing: 2px;
+            margin-bottom: 6px;
+        }
+
+        .pricing-price {
+            font-family: 'Special Elite', cursive;
+            font-size: 26px;
+            color: var(--vhs-cream);
+            margin-bottom: 10px;
+        }
+
+        .pricing-price span {
+            font-size: 14px;
+            color: var(--vhs-dim);
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+        .pricing-includes {
+            list-style: none;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            color: var(--vhs-dim);
+            line-height: 2;
+        }
+
+        .pricing-includes li::before {
+            content: '▸ ';
+            color: var(--vhs-amber);
+        }
+
+        .tier-panel {
+            display: none;
+        }
+
+        .tier-panel.active {
+            display: block;
+        }
+
+        .pricing-note {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            color: var(--vhs-dim);
+            line-height: 1.8;
+            padding: 16px;
+            border-left: 2px solid rgba(232, 160, 32, 0.3);
+            margin-top: 8px;
+        }
+
+        .pricing-note span {
+            color: var(--vhs-cream);
+        }
+
+        /* WILL / WON'T */
+        .yw-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .yw-block {
+            padding: 24px;
+            border: 1px solid rgba(232, 160, 32, 0.15);
+        }
+
+        .yw-block.will {
+            border-left: 3px solid var(--vhs-amber);
+            background: rgba(232, 160, 32, 0.03);
+        }
+
+        .yw-block.wont {
+            border-left: 3px solid var(--vhs-red);
+            background: rgba(192, 48, 32, 0.03);
+        }
+
+        .yw-title {
+            font-family: 'VT323', monospace;
+            font-size: 17px;
+            letter-spacing: 3px;
+            margin-bottom: 14px;
+        }
+
+        .will .yw-title {
+            color: var(--vhs-amber);
+        }
+
+        .wont .yw-title {
+            color: var(--vhs-red);
+        }
+
+        .yw-list {
+            list-style: none;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            color: var(--vhs-dim);
+            line-height: 2.1;
+        }
+
+        .will .yw-list li::before {
+            content: '✓ ';
+            color: var(--vhs-amber);
+        }
+
+        .wont .yw-list li::before {
+            content: '✕ ';
+            color: var(--vhs-red);
+        }
+
+        .yw-list li span {
+            color: var(--vhs-cream);
+        }
+
+        /* PROCESS */
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 0;
+            margin-bottom: 40px;
+            border: 1px solid rgba(232, 160, 32, 0.15);
+        }
+
+        .process-step {
+            padding: 24px 20px;
+            border-right: 1px solid rgba(232, 160, 32, 0.15);
+            position: relative;
+        }
+
+        .process-step:last-child {
+            border-right: none;
+        }
+
+        .step-num {
+            font-family: 'VT323', monospace;
+            font-size: 32px;
+            color: rgba(232, 160, 32, 0.2);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .step-title {
+            font-family: 'VT323', monospace;
+            font-size: 15px;
+            color: var(--vhs-amber);
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .step-desc {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            color: var(--vhs-dim);
+            line-height: 1.8;
+        }
+
+        /* CONTACT BLOCK */
+        .contact-block {
+            border: 1px solid rgba(232, 160, 32, 0.15);
+            background: rgba(232, 160, 32, 0.02);
+            padding: 28px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .contact-text p {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            color: var(--vhs-dim);
+            line-height: 1.8;
+            max-width: 420px;
+        }
+
+        .contact-text p span {
+            color: var(--vhs-cream);
+        }
+
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'VT323', monospace;
+            font-size: 16px;
+            letter-spacing: 2px;
+            color: var(--vhs-bg);
+            background: var(--vhs-amber);
+            border: none;
+            padding: 10px 24px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: opacity 0.15s;
+            white-space: nowrap;
+        }
+
+        .contact-btn:hover {
+            opacity: 0.85;
+        }
+
+        @media (max-width: 600px) {
+            .yw-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .process-steps {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .process-step {
+                border-bottom: 1px solid rgba(232, 160, 32, 0.15);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="bg-canvas" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;opacity:0.3;"></canvas>
+
+    <div class="topbar">
+        <div class="rec">
+            <div class="rec-dot"></div> REC
+        </div>
+        <div class="time" id="vcr-time">00:00:00</div>
+        <div class="ch">CH 03 ▪ SP</div>
+    </div>
+
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="gallery.html">GALLERY</a>
+        <a href="about.html">ABOUT</a>
+        <a href="commissions.html" class="active">COMMISSIONS</a>
+        <a href="queue.html">QUEUE</a>
+        <a href="tos.html">TOS</a>
+    </nav>
+
+    <div class="comm-wrapper">
+
+        <div class="section" style="padding:0 0 0;">
+            <div class="section-header">
+                <span class="section-title">COMMISSIONS</span>
+                <div class="section-line"></div>
+            </div>
+        </div>
+
+        <!-- STATUS BANNER -->
+        <!-- To change status: swap "OPEN" to "CLOSED", change status-indicator class to "closed",
+             and update --vhs-amber references to --vhs-red in the status-text and status-cta -->
+        <div class="status-banner">
+            <div class="status-banner-left">
+                <div class="status-indicator"></div>
+                <div>
+                    <div class="status-text">COMMISSIONS: OPEN</div>
+                    <div class="status-note">Slots available — currently accepting new orders</div>
+                </div>
+            </div>
+            <a class="status-cta" href="https://forms.gle/y61ULc6iAi5vPVc98" target="_blank" rel="noopener">REQUEST A
+                SLOT →</a>
+        </div>
+
+        <!-- PRICING -->
+        <div class="vhs-divider">
+            <span>[ PRICING ]</span>
+            <div class="vhs-divider-line"></div>
+        </div>
+
+        <div class="tier-tabs">
+            <button class="tier-tab active" data-tier="sketch">SKETCH</button>
+            <button class="tier-tab" data-tier="flat">FLAT COLOR</button>
+            <button class="tier-tab" data-tier="shaded">SHADED</button>
+        </div>
+
+        <!-- SKETCH TIER -->
+        <div class="tier-panel active" id="tier-sketch">
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-type">HEADSHOT</div>
+                    <div class="pricing-price">$30 <span>USD</span></div>
+                    <ul class="pricing-includes">
+                        <li>Bust / head focus</li>
+                        <li>Simple background</li>
+                        <li>1 character</li>
+                    </ul>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-type">HALF BODY</div>
+                    <div class="pricing-price">$40 <span>USD</span></div>
+                    <ul class="pricing-includes">
+                        <li>Waist up</li>
+                        <li>Simple background</li>
+                        <li>1 character</li>
+                    </ul>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-type">FULL BODY</div>
+                    <div class="pricing-price">$50 <span>USD</span></div>
+                    <ul class="pricing-includes">
+                        <li>Full character</li>
+                        <li>Simple background</li>
+                        <li>1 character</li>
+                    </ul>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-type">COUPLE</div>
+                    <div class="pricing-price">$75 <span>USD</span></div>
+                    <ul class="pricing-includes">
+                        <li>2 characters</li>
+                        <li>Simple background</li>
+                        <li>Any crop</li>
+                    </ul>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-type">STICKER</div>
+                    <div class="pricing-price">$15 <span>each</span></div>
+                    <ul class="pricing-includes">
+                        <li>512 × 512 px</li>
+                        <li>Transparent bg PNG</li>
+                        <li>Bundle: 5 for $50</li>
+                    </ul>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-type">REF SHEET</div>
+                    <div class="pricing-price">$85+ <span>USD</span></div>
+                    <ul class="pricing-includes">
+                        <li>Front + back views</li>
+                        <li>Color swatches</li>
+                        <li>3 expressions</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pricing-note">
+                <span>Sketch tier</span> — base price is $15. Clean pencil/linework, no color. Great for quick pieces or
+                testing a design. Extra characters +50% base per character.
+            </div>
+        </div>
+
+        <!-- FLAT COLOR TIER -->
+        <div class="tier-panel" id="tier-flat">
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-type">HEADSHOT</div>
+                    <div class="pricing-price">$40 <span>USD</span></div>
+                    <ul class="pricing-includes">
+                        <li>Bust / head focus</li>
+                        <li>Flat colors</li>
+                        <li>Simple background</li>
+                    </ul>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-type">HALF BODY</div>
+                    <div class="pricing-price">$50 <span>USD</span></div>
+                    <ul class="pricing-includes">
+                        <li>Waist up</li>
+                        <li>Flat colors</li>
+                        <li>Simple background</li>
+                    </ul>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-type">FULL BODY</div>
+                    <div class="pricing-price">$60 <span>USD</span></div>
+                    <ul class="pricing-includes">
+                        <li>Full character</li>
+                        <li>Flat colors</li>
+                        <li>Simple background</li>
+                    </ul>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-type">COUPLE</div>
+                    <div class="pricing-price">$90 <span>USD</span></div>
+                    <ul class="pricing-includes">
+                        <li>2 characters</li>
+                        <li>Flat colors</li>
+                        <li>Simple background</li>
+                    </ul>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-type">STICKER</div>
+                    <div class="pricing-price">$15 <span>each</span></div>
+                    <ul class="pricing-includes">
+                        <li>512 × 512 px</li>
+                        <li>Flat colors PNG</li>
+                        <li>Bundle: 5 for $50</li>
+                    </ul>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-type">REF SHEET</div>
+                    <div class="pricing-price">$85+ <span>USD</span></div>
+                    <ul class="pricing-includes">
+                        <li>Front + back views</li>
+                        <li>Flat colors + swatches</li>
+                        <li>3 expressions</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pricing-note">
+                <span>Flat color tier</span> — base price is $25. Clean linework with solid colors, no shading. Extra
+                characters +50% base per character.
+            </div>
+        </div>
+
+        <!-- SHADED TIER -->
+        <div class="tier-panel" id="tier-shaded">
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-type">HEADSHOT</div>
+                    <div class="pricing-price">$50 <span>USD</span></div>
+                    <ul class="pricing-includes">
+                        <li>Bust / head focus</li>
+                        <li>Full shading</li>
+                        <li>Simple background</li>
+                    </ul>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-type">HALF BODY</div>
+                    <div class="pricing-price">$60 <span>USD</span></div>
+                    <ul class="pricing-includes">
+                        <li>Waist up</li>
+                        <li>Full shading</li>
+                        <li>Simple background</li>
+                    </ul>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-type">FULL BODY</div>
+                    <div class="pricing-price">$75 <span>USD</span></div>
+                    <ul class="pricing-includes">
+                        <li>Full character</li>
+                        <li>Full shading</li>
+                        <li>Simple background</li>
+                    </ul>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-type">COUPLE</div>
+                    <div class="pricing-price">$110 <span>USD</span></div>
+                    <ul class="pricing-includes">
+                        <li>2 characters</li>
+                        <li>Full shading</li>
+                        <li>Simple background</li>
+                    </ul>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-type">REF SHEET</div>
+                    <div class="pricing-price">$85+ <span>USD</span></div>
+                    <ul class="pricing-includes">
+                        <li>Front + back views</li>
+                        <li>Shaded + swatches</li>
+                        <li>3 expressions</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pricing-note">
+                <span>Shaded tier</span> — coming soon. Full linework, colors, and shading. My most detailed and
+                polished finish. Prices are estimates — extra characters +50% base per character.
+            </div>
+        </div>
+
+        <!-- WILL / WON'T DRAW -->
+        <!-- <div class="vhs-divider">
+            <span>[ WILL / WON'T DRAW ]</span>
+            <div class="vhs-divider-line"></div>
+        </div>
+
+        <div class="yw-grid">
+            <div class="yw-block will">
+                <div class="yw-title">✓ WILL DRAW</div>
+                <ul class="yw-list">
+                    <li>Feral &amp; anthro characters</li>
+                    <li>Canines, felines, dragons, aliens &amp; similar</li>
+                    <li>Clothing &amp; jewelry <span style="color:var(--vhs-dim);font-size:10px;">(selective)</span>
+                    </li>
+                    <li>Light bloodshed</li>
+                    <li>Tasteful / Soft Hyper</li>
+                </ul>
+            </div>
+            <div class="yw-block wont">
+                <div class="yw-title">✕ WON'T DRAW</div>
+                <ul class="yw-list">
+                    <li>Underage characters (in any context)</li>
+                    <li>Scat or Watersports</li>
+                    <li>Babyfur / Diaper Content</li>
+                    <li>Gore or Excessive blood</li>
+                    <li>Racist, hateful, or abusive imagery</li>
+                    <li>Vore</li>
+                </ul>
+                <p style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--vhs-dim);margin-top:10px;">
+                    This list may be updated over time.</p>
+            </div> -->
+    </div>
+
+    <!-- PROCESS -->
+    <div class="vhs-divider">
+        <span>[ HOW IT WORKS ]</span>
+        <div class="vhs-divider-line"></div>
+    </div>
+
+    <div class="process-steps">
+        <div class="process-step">
+            <div class="step-num">01</div>
+            <div class="step-title">IDEA & PAYMENT</div>
+            <div class="step-desc">Fill out the commission form or reach out directly. We discuss details and refs.
+                <strong>Full payment required upfront.</strong>
+            </div>
+        </div>
+        <div class="process-step">
+            <div class="step-num">02</div>
+            <div class="step-title">SKETCH</div>
+            <div class="step-desc">Initial concept shared. Best time for major changes — any changes or revisions are
+                easiest here.
+            </div>
+        </div>
+        <div class="process-step">
+            <div class="step-num">03</div>
+            <div class="step-title">LINEART</div>
+            <div class="step-desc">Cleaned and refined lines. Minor adjustments still allowed at this stage.</div>
+        </div>
+        <div class="process-step">
+            <div class="step-num">04</div>
+            <div class="step-title">COLOR & DELIVERY</div>
+            <div class="step-desc">Final rendering. Large changes may incur extra charges. Files delivered at
+                2000 × 2000px / 300 DPI.</div>
+        </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="vhs-divider">
+        <span>[ GET IN TOUCH ]</span>
+        <div class="vhs-divider-line"></div>
+    </div>
+
+    <div class="contact-block">
+        <div class="contact-text">
+            <p>
+                Ready to commission? <span>Full payment is required upfront.</span> Fill out the form or reach out
+                via Telegram (fastest) or email.
+                Check the <a href="queue.html"
+                    style="color:var(--vhs-amber);text-decoration:none;border-bottom:1px solid rgba(232,160,32,0.3);">queue
+                    page</a> to see current wait times.
+            </p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+                <a href="http://paypal.me/Totakeki" target="_blank" rel="noopener"
+                    style="font-family:'VT323',monospace;font-size:13px;letter-spacing:2px;color:var(--vhs-dim);text-decoration:none;padding:6px 14px;border:1px solid rgba(232,160,32,0.2);transition:all 0.15s;">✦
+                    PAYPAL</a>
+                <a href="https://venmo.com/gonzalezgreg091" target="_blank" rel="noopener"
+                    style="font-family:'VT323',monospace;font-size:13px;letter-spacing:2px;color:var(--vhs-dim);text-decoration:none;padding:6px 14px;border:1px solid rgba(232,160,32,0.2);transition:all 0.15s;">✦
+                    VENMO</a>
+                <a href="http://t.me/Totakun" target="_blank" rel="noopener"
+                    style="font-family:'VT323',monospace;font-size:13px;letter-spacing:2px;color:var(--vhs-dim);text-decoration:none;padding:6px 14px;border:1px solid rgba(232,160,32,0.2);transition:all 0.15s;">✦
+                    TELEGRAM</a>
+            </div>
+        </div>
+        <a class="contact-btn" href="https://forms.gle/y61ULc6iAi5vPVc98" target="_blank" rel="noopener">✦ OPEN
+            COMMISSION FORM</a>
+    </div>
+
+    </div>
+
+    <footer>
+        <span>© TOTAKEKI — ALL RIGHTS RESERVED</span>
+        <div style="display:flex;gap:20px;">
+            <a href="tos.html">TOS</a>
+            <a href="commissions.html">COMMISSIONS</a>
+            <a href="mailto:totakeki@gmail.com">CONTACT</a>
+        </div>
+        <span style="font-size:11px;opacity:0.5;">SP ▪ T-120 ▪ HI-FI STEREO</span>
+    </footer>
+
+    <script>
+        function updateTime() {
+            const now = new Date();
+            const h = String(now.getHours()).padStart(2, '0');
+            const m = String(now.getMinutes()).padStart(2, '0');
+            const s = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('vcr-time').textContent = h + ':' + m + ':' + s;
+        }
+        updateTime();
+        setInterval(updateTime, 1000);
+    </script>
+
+    <script>
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        resize();
+        window.addEventListener('resize', resize);
+        const bars = ['#c0c0c0', '#c0c000', '#00c0c0', '#00c000', '#c000c0', '#c00000', '#0000c0'];
+        function draw() {
+            const w = canvas.width / bars.length;
+            bars.forEach((color, i) => { ctx.fillStyle = color; ctx.fillRect(i * w, 0, w, canvas.height * 0.75); });
+            const bc = ['#0000c0', '#131313', '#c000c0', '#131313', '#00c0c0', '#131313', '#c0c0c0'];
+            bc.forEach((color, i) => { ctx.fillStyle = color; ctx.fillRect(i * w, canvas.height * 0.75, w, canvas.height * 0.25); });
+            for (let x = 0; x < canvas.width; x += 2) {
+                for (let y = 0; y < canvas.height; y += 2) {
+                    if (Math.random() > 0.85) { ctx.fillStyle = `rgba(255,255,255,${Math.random() * 0.15})`; ctx.fillRect(x, y, 2, 2); }
+                }
+            }
+            requestAnimationFrame(draw);
+        }
+        draw();
+    </script>
+
+    <script>
+        // TIER TABS
+        const tabs = document.querySelectorAll('.tier-tab');
+        const panels = document.querySelectorAll('.tier-panel');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                panels.forEach(p => p.classList.remove('active'));
+                tab.classList.add('active');
+                document.getElementById('tier-' + tab.dataset.tier).classList.add('active');
+            });
+        });
+    </script>
+
+</body>
+
+</html>
